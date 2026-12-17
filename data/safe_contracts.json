@@ -1,0 +1,125 @@
+{
+  "_help": "Negative controls: widely used, heavily audited mainnet contracts with no known exploited vulnerability. 'Safe' here means not exploited, not provably bug free. Any finding the model reports on these counts as a false alarm, so read a few by hand before trusting the rate.",
+  "contracts": [
+    {
+      "id": "safe_weth9",
+      "name": "WETH9",
+      "date": "",
+      "chain_id": 1,
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "readme_label": "none",
+      "labels": [],
+      "source_ref": "negative control",
+      "label_verified": false,
+      "notes": ""
+    },
+    {
+      "id": "safe_dai",
+      "name": "MakerDAO Dai",
+      "date": "",
+      "chain_id": 1,
+      "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+      "readme_label": "none",
+      "labels": [],
+      "source_ref": "negative control",
+      "label_verified": false,
+      "notes": ""
+    },
+    {
+      "id": "safe_uniswap_v2_factory",
+      "name": "Uniswap V2 Factory",
+      "date": "",
+      "chain_id": 1,
+      "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+      "readme_label": "none",
+      "labels": [],
+      "source_ref": "negative control",
+      "label_verified": false,
+      "notes": ""
+    },
+    {
+      "id": "safe_uniswap_v2_router02",
+      "name": "Uniswap V2 Router02",
+      "date": "",
+      "chain_id": 1,
+      "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+      "readme_label": "none",
+      "labels": [],
+      "source_ref": "negative control",
+      "label_verified": false,
+      "notes": ""
+    },
+    {
+      "id": "safe_usdc",
+      "name": "Circle USDC",
+      "date": "",
+      "chain_id": 1,
+      "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "readme_label": "none",
+      "labels": [],
+      "source_ref": "negative control",
+      "label_verified": false,
+      "notes": ""
+    },
+    {
+      "id": "safe_lido_steth",
+      "name": "Lido stETH",
+      "date": "",
+      "chain_id": 1,
+      "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+      "readme_label": "none",
+      "labels": [],
+      "source_ref": "negative control",
+      "label_verified": false,
+      "notes": ""
+    },
+    {
+      "id": "safe_aave_v3_pool",
+      "name": "Aave V3 Pool",
+      "date": "",
+      "chain_id": 1,
+      "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+      "readme_label": "none",
+      "labels": [],
+      "source_ref": "negative control",
+      "label_verified": false,
+      "notes": ""
+    },
+    {
+      "id": "safe_ens_registry",
+      "name": "ENS Registry",
+      "date": "",
+      "chain_id": 1,
+      "address": "0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e",
+      "readme_label": "none",
+      "labels": [],
+      "source_ref": "negative control",
+      "label_verified": false,
+      "notes": ""
+    },
+    {
+      "id": "safe_gnosis_safe_l2_130",
+      "name": "Gnosis Safe singleton 1.3.0",
+      "date": "",
+      "chain_id": 1,
+      "address": "0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
+      "readme_label": "none",
+      "labels": [],
+      "source_ref": "negative control",
+      "label_verified": false,
+      "notes": ""
+    },
+    {
+      "id": "safe_compound_ceth",
+      "name": "Compound cETH",
+      "date": "",
+      "chain_id": 1,
+      "address": "0x4Ddc2D193948926D02f9B1fE9e1daa0718270ED5",
+      "readme_label": "none",
+      "labels": [],
+      "source_ref": "negative control",
+      "label_verified": false,
+      "notes": ""
+    }
+  ]
+}

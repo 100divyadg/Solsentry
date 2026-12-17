@@ -1,0 +1,142 @@
+[
+  {
+    "id": "20181007_spankchain",
+    "name": "SpankChain",
+    "date": "20181007",
+    "chain_id": 1,
+    "address": "0xf91546835f756DA0c10cFa0CDA95b15577b84aA7",
+    "readme_label": "Reentrancy",
+    "labels": [
+      "reentrancy"
+    ],
+    "source_ref": "src/test/2018-10/SpankChain_exp.sol",
+    "label_verified": false,
+    "notes": ""
+  },
+  {
+    "id": "20221011_templedao",
+    "name": "Templedao",
+    "date": "20221011",
+    "chain_id": 1,
+    "address": "0xd2869042e12a3506100af1d192b5b04d65137941",
+    "readme_label": "Insufficient access control",
+    "labels": [
+      "access_control"
+    ],
+    "source_ref": "src/test/2022-10/Templedao_exp.sol",
+    "label_verified": false,
+    "notes": ""
+  },
+  {
+    "id": "20230704_baocommunity",
+    "name": "BaoCommunity",
+    "date": "20230704",
+    "chain_id": 1,
+    "address": "0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e",
+    "readme_label": "Donate Inflation ExchangeRate && Rounding Error",
+    "labels": [
+      "inflation_donation"
+    ],
+    "source_ref": "src/test/2023-07/Bao_exp.sol",
+    "label_verified": false,
+    "notes": ""
+  },
+  {
+    "id": "20231018_hopelend",
+    "name": "Hopelend",
+    "date": "20231018",
+    "chain_id": 1,
+    "address": "0x53FbcADa1201A465740F2d64eCdF6FAC425f9030",
+    "readme_label": "Div Precision Loss",
+    "labels": [
+      "rounding_precision"
+    ],
+    "source_ref": "src/test/2023-10/Hopelend_exp.sol",
+    "label_verified": false,
+    "notes": ""
+  },
+  {
+    "id": "20230703_azukidao",
+    "name": "AzukiDAO",
+    "date": "20230703",
+    "chain_id": 1,
+    "address": "0x8189afbe7b0e81dae735ef027cd31371b3974feb",
+    "readme_label": "Invalid signature verification",
+    "labels": [
+      "signature_verification"
+    ],
+    "source_ref": "src/test/2023-07/AzukiDAO_exp.sol",
+    "label_verified": false,
+    "notes": ""
+  },
+  {
+    "id": "20230620_mimspell",
+    "name": "MIMSpell",
+    "date": "20230620",
+    "chain_id": 1,
+    "address": "0xa5564a2d1190a141cac438c9fde686ac48a18a79",
+    "readme_label": "Arbitrary External Call Vulnerability",
+    "labels": [
+      "arbitrary_external_call"
+    ],
+    "source_ref": "src/test/2023-06/MIMSpell_exp.sol",
+    "label_verified": false,
+    "notes": ""
+  },
+  {
+    "id": "20230612_sturdy",
+    "name": "Sturdy Finance",
+    "date": "20230612",
+    "chain_id": 1,
+    "address": "0x9f72dc67cec672bb99e3d02cbea0a21536a2b657",
+    "readme_label": "Read-Only-Reentrancy",
+    "labels": [
+      "reentrancy"
+    ],
+    "source_ref": "src/test/2023-06/Sturdy_exp.sol",
+    "label_verified": false,
+    "notes": ""
+  },
+  {
+    "id": "20250728_superrare",
+    "name": "SuperRare",
+    "date": "20250728",
+    "chain_id": 1,
+    "address": "0xfFB512B9176D527C5D32189c3e310Ed4aB2Bb9eC",
+    "readme_label": "Access Control",
+    "labels": [
+      "access_control"
+    ],
+    "source_ref": "DeFiHackLabs past/2025 README",
+    "label_verified": false,
+    "notes": "Replaces NOON, whose contract was closed source so no verified code exists."
+  },
+  {
+    "id": "20220813_circle",
+    "name": "Circle",
+    "date": "20220813",
+    "chain_id": 1,
+    "address": "0xae461ca67b15dc8dc81ce7615e0320da1a9ab8d5",
+    "readme_label": "Price Manipulation",
+    "labels": [
+      "price_manipulation"
+    ],
+    "source_ref": "src/test/2022-08/Circle_exp1.sol",
+    "label_verified": false,
+    "notes": ""
+  },
+  {
+    "id": "20230617_pawnfi",
+    "name": "Pawnfi",
+    "date": "20230617",
+    "chain_id": 1,
+    "address": "0x85018CF6F53c8bbD03c3137E71F4FCa226cDa92C",
+    "readme_label": "Business Logic Flaw",
+    "labels": [
+      "business_logic"
+    ],
+    "source_ref": "src/test/2023-06/Pawnfi_exp.sol",
+    "label_verified": false,
+    "notes": ""
+  }
+]

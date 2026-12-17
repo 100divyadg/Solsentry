@@ -1,0 +1,6 @@
+openai>=1.40
+pydantic>=2
+requests
+pytest
+slither-analyzer
+solc-select
