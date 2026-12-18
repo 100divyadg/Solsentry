@@ -118,3 +118,30 @@ def test_flatten_multifile():
 def test_slither_mapping():
     data = {"results": {"detectors": [{"check": "reentrancy-eth"}, {"check": "unknown-thing"}]}}
     assert slither_runner.categories_from_slither_json(data) == {"reentrancy"}
+
+
+def test_failed_runs_are_not_scored_as_misses():
+    ok = {"tp": ["reentrancy"], "fp": [], "fn": []}
+    failed = {"tp": [], "fp": [], "fn": ["access_control"], "error": "api error: 503"}
+    agg = metrics.aggregate([ok, failed])
+    assert agg["contracts"] == 1 and agg["fn"] == 0 and agg["recall"] == 1.0
+    assert metrics.failed_runs([ok, failed]) == 1
+
+
+def test_flatten_puts_main_contract_first_and_libraries_last():
+    multi = json.dumps({"sources": {
+        "@openzeppelin/contracts/token/ERC20.sol": {"content": "contract ERC20{}"},
+        "contracts/Helper.sol": {"content": "contract Helper{}"},
+        "contracts/Vault.sol": {"content": "contract Vault is ERC20{}"}}})
+    out = flatten(multi, "Vault")
+    assert out.index("contract Vault") < out.index("contract Helper") < out.index("contract ERC20")
+
+
+def test_slither_targets_verified_address_when_meta_exists(tmp_path, monkeypatch):
+    (tmp_path / "flattened.sol").write_text("contract A{}")
+    (tmp_path / "meta.json").write_text(json.dumps({"address": "0xabc", "chain_id": 1}))
+    monkeypatch.setenv("ETHERSCAN_API_KEY", "k")
+    target, extra = slither_runner.slither_target(str(tmp_path / "flattened.sol"))
+    assert target == "mainnet:0xabc" and extra == ["--etherscan-apikey", "k"]
+    monkeypatch.delenv("ETHERSCAN_API_KEY")
+    assert slither_runner.slither_target(str(tmp_path / "flattened.sol"))[1] == []

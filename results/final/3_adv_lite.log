@@ -1,0 +1,41 @@
+[1/20] 20181007_spankchain (35,384 chars) ... 2s, found: arbitrary_external_call, business_logic, signature_verification
+[2/20] 20221011_templedao (42,463 chars) ... 2s, found: business_logic, rounding_precision
+[3/20] 20230704_baocommunity (128,055 chars) ... 3s, found: access_control, inflation_donation, rounding_precision
+[4/20] 20231018_hopelend (330,056 chars) ... 2s, found: access_control
+[5/20] 20230703_azukidao (70,910 chars) ... 2s, found: business_logic, other
+[6/20] 20230620_mimspell (26,091 chars) ... 2s, found: access_control, arbitrary_external_call
+[7/20] 20230612_sturdy (159,848 chars) ... 2s, found: nothing
+[8/20] 20250728_superrare (98,798 chars) ... 2s, found: access_control, other
+[9/20] 20220813_circle (20,306 chars) ... 1s, found: nothing
+[10/20] 20230617_pawnfi (130,336 chars) ... 3s, found: access_control, business_logic, rounding_precision
+[11/20] safe_weth9 (37,646 chars) ... 2s, found: integer_overflow
+[12/20] safe_dai (7,776 chars) ... 1s, found: nothing
+[13/20] safe_uniswap_v2_factory (21,378 chars) ... 2s, found: inflation_donation
+[14/20] safe_uniswap_v2_router02 (33,206 chars) ... 3s, found: nothing
+[15/20] safe_usdc (103,702 chars) ... 4s, found: nothing
+[16/20] safe_lido_steth (165,904 chars) ... 5s, found: access_control, arbitrary_external_call, rounding_precision
+[17/20] safe_aave_v3_pool (350,510 chars) ... 5s, found: signature_verification
+[18/20] safe_ens_registry (9,219 chars) ... 1s, found: nothing
+[19/20] safe_gnosis_safe_l2_130 (47,850 chars) ... 2s, found: nothing
+[20/20] safe_compound_ceth (102,882 chars) ... 3s, found: nothing
+[1/20] 20181007_spankchain (37,178 chars) ... 2s, found: nothing
+[2/20] 20221011_templedao (46,288 chars) ... 2s, found: inflation_donation, rounding_precision
+[3/20] 20230704_baocommunity (137,465 chars) ... 3s, found: arbitrary_external_call, inflation_donation
+[4/20] 20231018_hopelend (349,717 chars) ... 9s, found: nothing
+[5/20] 20230703_azukidao (76,403 chars) ... 2s, found: business_logic
+[6/20] 20230620_mimspell (31,250 chars) ... 1s, found: arbitrary_external_call
+[7/20] 20230612_sturdy (170,723 chars) ... 4s, found: nothing
+[8/20] 20250728_superrare (105,358 chars) ... 5s, found: access_control
+[9/20] 20220813_circle (24,469 chars) ... 1s, found: nothing
+[10/20] 20230617_pawnfi (143,169 chars) ... 4s, found: access_control, business_logic, rounding_precision
+[11/20] safe_weth9 (38,088 chars) ... 4s, found: nothing
+[12/20] safe_dai (8,550 chars) ... 1s, found: nothing
+[13/20] safe_uniswap_v2_factory (25,737 chars) ... 1s, found: nothing
+[14/20] safe_uniswap_v2_router02 (38,709 chars) ... 2s, found: nothing
+[15/20] safe_usdc (110,051 chars) ... 4s, found: nothing
+[16/20] safe_lido_steth (181,511 chars) ... 5s, found: nothing
+[17/20] safe_aave_v3_pool (371,542 chars) ... 1s, found: nothing
+[18/20] safe_ens_registry (10,813 chars) ... 1s, found: nothing
+[19/20] safe_gnosis_safe_l2_130 (50,072 chars) ... 1s, found: nothing
+[20/20] safe_compound_ceth (108,659 chars) ... 2s, found: nothing
+gemini-flash-lite-latest drop: {'precision': -0.233, 'recall': 0.0, 'f1': -0.165}

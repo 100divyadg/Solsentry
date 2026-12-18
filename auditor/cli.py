@@ -43,7 +43,7 @@ def run(models, mode, data_files, with_slither, pause=0.0, limit=0, max_chars=0)
             print(f"[{n}/{total}] {it['id']} ({note}) ...", end=" ", flush=True)
             res = analyse(src, model=model, **({"max_chars": max_chars} if max_chars else {}))
             if res.error:
-                print(f"FAILED in {res.latency_s:.0f}s: {res.error[:90]}", flush=True)
+                print(f"FAILED in {res.latency_s:.0f}s (not scored): {res.error[:90]}", flush=True)
             else:
                 found = ", ".join(sorted({f.category for f in res.report.findings})) or "nothing"
                 print(f"{res.latency_s:.0f}s, found: {found}", flush=True)
@@ -91,13 +91,17 @@ def main():
         result = run(a.models, a.mode, a.data, a.slither, a.pause, a.limit, a.max_chars)
         for m, r in result.items():
             cut = sum(1 for row in r["rows"] if row["truncated"])
-            print(m, r["summary"], "failed:", r["failed_runs"], "truncated:", cut)
+            print(m, r["summary"], "failed (not scored):", r["failed_runs"], "truncated:", cut)
+            sl = [row["slither"] for row in r["rows"] if row.get("slither") is not None]
+            if sl:
+                print("  slither", aggregate(sl), "ran on:", len(sl))
             if cut:
                 print(f"  WARNING: {cut} contract(s) were truncated, so these scores understate what a full read would find.")
     scored = sum(r["summary"]["contracts"] for r in (result["normal"] if a.command == "compare" else result).values())
     if scored == 0:
         raise SystemExit(
             "\nNothing was scored, so no results file was written (an existing one is left alone).\n"
+            "If every contract FAILED, the API is down or rate limited: retry later or use --pause.\n"
             "Fix: run this from the folder that contains the 'contracts' folder, and run\n"
             "scripts/fetch_sources.py (and with data/safe_contracts.json) if it is empty.")
     os.makedirs("results", exist_ok=True)

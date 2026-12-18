@@ -1,0 +1,22 @@
+[1/20] 20181007_spankchain (37,178 chars) ... 59s, found: access_control, arbitrary_external_call, business_logic, integer_overflow, reentrancy
+[2/20] 20221011_templedao (46,288 chars) ... 29s, found: arbitrary_external_call, business_logic, integer_overflow, other
+[3/20] 20230704_baocommunity (137,465 chars) ... 64s, found: business_logic, inflation_donation, price_manipulation, reentrancy, rounding_precision
+[4/20] 20231018_hopelend (349,717 chars) ... 85s, found: access_control, arbitrary_external_call, business_logic, other
+[5/20] 20230703_azukidao (76,403 chars) ... 56s, found: business_logic, signature_verification
+[6/20] 20230620_mimspell (31,250 chars) ... 78s, found: access_control, arbitrary_external_call, business_logic, other
+[7/20] 20230612_sturdy (170,723 chars) ... 39s, found: business_logic, inflation_donation, other, price_manipulation, reentrancy, rounding_precision
+[8/20] 20250728_superrare (105,358 chars) ... 46s, found: access_control, business_logic, other
+[9/20] 20220813_circle (24,469 chars) ... 420s, found: arbitrary_external_call, business_logic, price_manipulation, reentrancy, rounding_precision, signature_verification
+[10/20] 20230617_pawnfi (143,169 chars) ... 63s, found: business_logic, reentrancy, rounding_precision
+[11/20] safe_weth9 (38,088 chars) ... 35s, found: business_logic, integer_overflow, other
+[12/20] safe_dai (8,550 chars) ... 79s, found: access_control, business_logic, other, rounding_precision, signature_verification
+[13/20] safe_uniswap_v2_factory (25,737 chars) ... 78s, found: arbitrary_external_call, business_logic, price_manipulation, signature_verification
+[14/20] safe_uniswap_v2_router02 (38,709 chars) ... 52s, found: business_logic, other, price_manipulation
+[15/20] safe_usdc (110,051 chars) ... 72s, found: access_control, business_logic, signature_verification
+[16/20] safe_lido_steth (181,511 chars) ... 39s, found: access_control, business_logic, inflation_donation, reentrancy, rounding_precision
+[17/20] safe_aave_v3_pool (371,542 chars) ... 83s, found: access_control
+[18/20] safe_ens_registry (10,813 chars) ... 61s, found: access_control, business_logic, other
+[19/20] safe_gnosis_safe_l2_130 (50,072 chars) ... 69s, found: access_control, arbitrary_external_call, other
+[20/20] safe_compound_ceth (108,659 chars) ... 48s, found: inflation_donation, other, rounding_precision
+gemini-3-flash-preview {'contracts': 20, 'tp': 8, 'fp': 67, 'fn': 2, 'precision': 0.107, 'recall': 0.8, 'f1': 0.188} failed (not scored): 0 truncated: 6
+  WARNING: 6 contract(s) were truncated, so these scores understate what a full read would find.

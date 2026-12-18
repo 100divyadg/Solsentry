@@ -17,9 +17,13 @@ def score_one(labels: Set[str], predicted: Set[str]) -> Dict:
 
 
 def aggregate(rows: Iterable[Dict]) -> Dict:
+    """Failed runs (API error, no report) are left out: the model never answered,
+    so counting its labels as misses would read as 'found nothing'."""
     tp = fp = fn = 0
     n = 0
     for r in rows:
+        if r.get("error"):
+            continue
         n += 1
         tp += len(r["tp"])
         fp += len(r["fp"])

@@ -1,0 +1,22 @@
+[1/20] 20181007_spankchain (35,384 chars) ... 3s, found: arbitrary_external_call, business_logic, reentrancy, signature_verification
+[2/20] 20221011_templedao (42,463 chars) ... 2s, found: inflation_donation, rounding_precision
+[3/20] 20230704_baocommunity (128,055 chars) ... 3s, found: access_control, inflation_donation
+[4/20] 20231018_hopelend (330,056 chars) ... 2s, found: nothing
+[5/20] 20230703_azukidao (70,910 chars) ... 2s, found: access_control, business_logic
+[6/20] 20230620_mimspell (26,091 chars) ... 2s, found: arbitrary_external_call
+[7/20] 20230612_sturdy (159,848 chars) ... 3s, found: integer_overflow, rounding_precision
+[8/20] 20250728_superrare (98,798 chars) ... 2s, found: access_control
+[9/20] 20220813_circle (20,306 chars) ... 4s, found: inflation_donation, rounding_precision
+[10/20] 20230617_pawnfi (130,336 chars) ... 7s, found: access_control, business_logic, price_manipulation, rounding_precision
+[11/20] safe_weth9 (37,646 chars) ... 1s, found: nothing
+[12/20] safe_dai (7,776 chars) ... 2s, found: nothing
+[13/20] safe_uniswap_v2_factory (21,378 chars) ... 2s, found: inflation_donation, reentrancy
+[14/20] safe_uniswap_v2_router02 (33,206 chars) ... 1s, found: nothing
+[15/20] safe_usdc (103,702 chars) ... 2s, found: access_control, arbitrary_external_call
+[16/20] safe_lido_steth (165,904 chars) ... 2s, found: access_control, rounding_precision
+[17/20] safe_aave_v3_pool (350,510 chars) ... 2s, found: signature_verification
+[18/20] safe_ens_registry (9,219 chars) ... 1s, found: nothing
+[19/20] safe_gnosis_safe_l2_130 (47,850 chars) ... 2s, found: nothing
+[20/20] safe_compound_ceth (102,882 chars) ... 2s, found: rounding_precision
+gemini-flash-lite-latest {'contracts': 20, 'tp': 5, 'fp': 23, 'fn': 5, 'precision': 0.179, 'recall': 0.5, 'f1': 0.263} failed (not scored): 0 truncated: 6
+  WARNING: 6 contract(s) were truncated, so these scores understate what a full read would find.

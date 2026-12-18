@@ -1,0 +1,967 @@
+{
+  "normal": {
+    "gemini-flash-lite-latest": {
+      "summary": {
+        "contracts": 20,
+        "tp": 4,
+        "fp": 20,
+        "fn": 6,
+        "precision": 0.167,
+        "recall": 0.4,
+        "f1": 0.235
+      },
+      "failed_runs": 0,
+      "rows": [
+        {
+          "id": "20181007_spankchain",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 35384,
+          "latency_s": 1.8,
+          "labels": [
+            "reentrancy"
+          ],
+          "tp": [],
+          "fp": [
+            "arbitrary_external_call",
+            "business_logic",
+            "signature_verification"
+          ],
+          "fn": [
+            "reentrancy"
+          ],
+          "model_summary": "The smart contract implements a ledger channel and virtual channel system with token transfers and signature verifications. Several vulnerabilities were identified, including arbitrary external calls in approveAndCall, potential signature malleability or reuse issues, potential reentrancy in byzantineCloseChannel (though state is cleared before transfers), and unchecked math or assumptions on balances.",
+          "findings": [
+            {
+              "category": "arbitrary_external_call",
+              "severity": "high",
+              "function": "approveAndCall",
+              "explanation": "The function performs a low-level call to a user-supplied _spender address with user-controlled data via require(_spender.call(...)), which can lead to reentrancy or arbitrary execution.",
+              "confidence": 0.95
+            },
+            {
+              "category": "signature_verification",
+              "severity": "medium",
+              "function": "ECTools.recoverSigner",
+              "explanation": "The signature recovery uses standard ecrecover without explicit safeguards against signature malleability (e.g., high s-values).",
+              "confidence": 0.8
+            },
+            {
+              "category": "business_logic",
+              "severity": "medium",
+              "function": "createChannel",
+              "explanation": "The contract checks require(_balances[0] >= 0 && _balances[1] >= 0); since uint256 is always greater than or equal to 0, this check is redundant and may indicate misunderstood constraints.",
+              "confidence": 0.9
+            }
+          ]
+        },
+        {
+          "id": "20221011_templedao",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 42463,
+          "latency_s": 1.8,
+          "labels": [
+            "access_control"
+          ],
+          "tp": [],
+          "fp": [
+            "business_logic",
+            "rounding_precision"
+          ],
+          "fn": [
+            "access_control"
+          ],
+          "model_summary": "The StaxLPStaking contract implements a Synthetix-style staking mechanism with multiple reward tokens and a migration feature. A few potential issues are identified, including division before multiplication rounding errors in reward calculations and lack of checks on reward addition.",
+          "findings": [
+            {
+              "category": "rounding_precision",
+              "severity": "low",
+              "function": "_rewardPerToken",
+              "explanation": "In calculation of _rewardPerToken, multiplying by 1e18 after subtraction and duration can lead to precision loss or zero reward rate when rewards are small or duration is large.",
+              "confidence": 0.8
+            },
+            {
+              "category": "business_logic",
+              "severity": "low",
+              "function": "addReward",
+              "explanation": "There is no validation on whether the added reward token address is a valid ERC20 contract or zero address.",
+              "confidence": 0.7
+            }
+          ]
+        },
+        {
+          "id": "20230704_baocommunity",
+          "error": null,
+          "truncated": true,
+          "chars_sent": 128055,
+          "latency_s": 3.2,
+          "labels": [
+            "inflation_donation"
+          ],
+          "tp": [
+            "inflation_donation"
+          ],
+          "fp": [
+            "access_control",
+            "rounding_precision"
+          ],
+          "fn": [],
+          "model_summary": "The audited smart contracts implement a Compound-style money market lending protocol (CErc20 and CErc20Delegate). Potential vulnerabilities identified include lack of strict access control on initialization hooks, potential inflation and rounding risks during early minting/donations, and standard token transfer logic handling.",
+          "findings": [
+            {
+              "category": "access_control",
+              "severity": "medium",
+              "function": "initialize",
+              "explanation": "The initialize function checks require(msg.sender == admin), but if admin is set via constructor or proxy setup incorrectly, it could potentially be front-run or called multiple times if not properly guarded. However, market initialization has a check against accrualBlockNumber == 0.",
+              "confidence": 0.6
+            },
+            {
+              "category": "rounding_precision",
+              "severity": "low",
+              "function": "exchangeRateStoredInternal",
+              "explanation": "Calculation of the exchange rate relies on division by totalSupply, which could be subject to rounding precision errors or manipulation if very small amounts of shares are minted initially.",
+              "confidence": 0.5
+            },
+            {
+              "category": "inflation_donation",
+              "severity": "low",
+              "function": "mintFresh",
+              "explanation": "Standard Compound share calculation mechanism can be vulnerable to first-depositor inflation attacks if initialExchangeRateMantissa is low and a direct transfer of underlying tokens is made to inflate the cash balance before the first mint.",
+              "confidence": 0.7
+            }
+          ]
+        },
+        {
+          "id": "20231018_hopelend",
+          "error": null,
+          "truncated": true,
+          "chars_sent": 330056,
+          "latency_s": 2.1,
+          "labels": [
+            "rounding_precision"
+          ],
+          "tp": [],
+          "fp": [
+            "access_control"
+          ],
+          "fn": [
+            "rounding_precision"
+          ],
+          "model_summary": "The audit of the provided smart contract code (specifically Pool.sol and associated interfaces/libraries) reveals a few standard architecture considerations and access control validations. No major reentrancy or critical vulnerabilities are directly present in the main Pool contract interface code due to reliance on underlying vetted logic libraries, but access control roles and administrative functions should be monitored carefully.",
+          "findings": [
+            {
+              "category": "access_control",
+              "severity": "medium",
+              "function": "setLendingGauge",
+              "explanation": "The setLendingGauge function is restricted only by the `onlyPoolAdmin` modifier. If pool admin keys are compromised, unauthorized lending gauges could be linked to hTokens and variable debt tokens.",
+              "confidence": 0.85
+            },
+            {
+              "category": "access_control",
+              "severity": "low",
+              "function": "updateFeeToVaultPercent",
+              "explanation": "Restricted to `onlyPoolAdmin`, but lacks validation bounds testing beyond basic percentage checks which could misconfigure vaults if improperly set.",
+              "confidence": 0.6
+            }
+          ]
+        },
+        {
+          "id": "20230703_azukidao",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 70910,
+          "latency_s": 2.3,
+          "labels": [
+            "signature_verification"
+          ],
+          "tp": [],
+          "fp": [
+            "business_logic",
+            "other"
+          ],
+          "fn": [
+            "signature_verification"
+          ],
+          "model_summary": "The Bean contract is an ERC20 token featuring a signature-verified claiming mechanism based on NFT ownership across multiple specified contracts. An audit of the contract reveals several vulnerabilities, including an unauthenticated claim replay or bypass risk due to lack of recording individual token claims across signatures, potential out-of-gas / griefing issues with unbounded loops over token IDs, and centralized withdrawal and pause functions.",
+          "findings": [
+            {
+              "category": "business_logic",
+              "severity": "high",
+              "function": "claim",
+              "explanation": "The contract records token claims via `tokenClaimed[contractAddr][tokenId] = true;`, but nowhere in the `claim` function does it check whether `tokenClaimed[contractAddr][tokenId]` is already true. This allows users to reuse the same NFTs across different valid signatures or multiple calls if signatures can be generated repeatedly, leading to double-claiming if the signature allows it or if signatures do not restrict already-claimed token IDs.",
+              "confidence": 0.95
+            },
+            {
+              "category": "business_logic",
+              "severity": "medium",
+              "function": "claim",
+              "explanation": "The inner loops iterate through every `tokenId` in `_tokenIds` by index without checking if `tokenClaimed[contractAddr][tokenId]` is true, which correlates with the lack of validation against already-claimed NFTs.",
+              "confidence": 0.9
+            },
+            {
+              "category": "other",
+              "severity": "medium",
+              "function": "claim",
+              "explanation": "Iterating over an unconstrained array of token IDs (`_tokenIds`) inside nested loops can lead to excessive gas consumption and potential denial of service (transaction failure due to block gas limits).",
+              "confidence": 0.85
+            }
+          ]
+        },
+        {
+          "id": "20230620_mimspell",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 26091,
+          "latency_s": 2.1,
+          "labels": [
+            "arbitrary_external_call"
+          ],
+          "tp": [
+            "arbitrary_external_call"
+          ],
+          "fp": [
+            "access_control"
+          ],
+          "fn": [],
+          "model_summary": "The audit of the ZeroXStargateLPSwapper contract identified a critical arbitrary external call vulnerability where untrusted swapData is executed against the user-supplied or immutable zeroXExchangeProxy without proper validation, as well as an access control concern because the swap function can be invoked by anyone since it implements the ISwapperV2 interface.",
+          "findings": [
+            {
+              "category": "arbitrary_external_call",
+              "severity": "high",
+              "function": "swap",
+              "explanation": "The contract executes a low-level call using arbitrary `swapData` provided as a parameter into the `zeroXExchangeProxy`. If the proxy address or swapData can be manipulated or if the proxy forwards calls arbitrarily, it could lead to fund loss or arbitrary execution.",
+              "confidence": 0.9
+            },
+            {
+              "category": "access_control",
+              "severity": "medium",
+              "function": "swap",
+              "explanation": "The `swap` function is marked as `public` (implementing `ISwapperV2`) and does not restrict who can call it. While typically called via BentoBox context, lack of explicit access control requires careful verification that unauthorized callers cannot trigger unwanted liquidations or swaps.",
+              "confidence": 0.8
+            }
+          ]
+        },
+        {
+          "id": "20230612_sturdy",
+          "error": null,
+          "truncated": true,
+          "chars_sent": 159848,
+          "latency_s": 1.7,
+          "labels": [
+            "reentrancy"
+          ],
+          "tp": [],
+          "fp": [],
+          "fn": [
+            "reentrancy"
+          ],
+          "model_summary": "The provided code is part of a Sturdy/Aave V2-like lending protocol containing libraries, interfaces, and validation logic. The contract code cuts off at the end during `validateSetUseReserveAsCollateral`. Reviewing the provided code, there are no direct state-changing entrypoints exposed in the libraries or interfaces, but standard security assumptions apply regarding oracle price manipulation, roundings, and potential logic flaws in the parent contracts (such as LendingPool).",
+          "findings": []
+        },
+        {
+          "id": "20250728_superrare",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 98798,
+          "latency_s": 2.3,
+          "labels": [
+            "access_control"
+          ],
+          "tp": [
+            "access_control"
+          ],
+          "fp": [
+            "other"
+          ],
+          "fn": [],
+          "model_summary": "The RareStakingV1 contract contains a critical access control vulnerability in the updateMerkleRoot function where the require check is incorrectly implemented using logical OR instead of AND, allowing any user to update the merkle root and round. Additionally, the contract inherits from multiple OpenZeppelin upgradeable contracts without accounting for storage gaps, which could lead to storage collisions during future upgrades.",
+          "findings": [
+            {
+              "category": "access_control",
+              "severity": "critical",
+              "function": "updateMerkleRoot",
+              "explanation": "The requirement uses `msg.sende != owner() || msg.sender != address(0xc2F394a45e994bc81EfF678bDE9172e10f7c8ddc)`. Since an address cannot be both the owner and the specific address simultaneously (or even if it is one), this condition always evaluates to true, bypassing the intended authorization check and allowing anyone to call `updateMerkleRoot` and increment the round.",
+              "confidence": 1.0
+            },
+            {
+              "category": "other",
+              "severity": "medium",
+              "function": "initialize",
+              "explanation": "The contract is upgradeable (inherits UUPSUpgradeable, OwnableUpgradeable, ReentrancyGuardUpgradeable) but does not define storage gaps (`uint256[50] private __gap;`) in the contract storage layout. Future upgrades that add state variables can cause storage collisions.",
+              "confidence": 0.95
+            }
+          ]
+        },
+        {
+          "id": "20220813_circle",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 20306,
+          "latency_s": 1.3,
+          "labels": [
+            "price_manipulation"
+          ],
+          "tp": [],
+          "fp": [],
+          "fn": [
+            "price_manipulation"
+          ],
+          "model_summary": "The audited contracts implement the standard Uniswap V2 Automated Market Maker (AMM) protocol, including ERC20 token mechanics with EIP-712 permit functionality, pair initialization, liquidity minting and burning with fee collection, flash swaps via callbacks, and reserve synchronization. No critical vulnerabilities or deviation from the standard Uniswap V2 implementation were found.",
+          "findings": []
+        },
+        {
+          "id": "20230617_pawnfi",
+          "error": null,
+          "truncated": true,
+          "chars_sent": 130336,
+          "latency_s": 2.7,
+          "labels": [
+            "business_logic"
+          ],
+          "tp": [
+            "business_logic"
+          ],
+          "fp": [
+            "access_control",
+            "rounding_precision"
+          ],
+          "fn": [],
+          "model_summary": "The provided ApeStaking smart contract contains several security vulnerabilities across access control, business logic, and rounding precision. Specifically, initialization parameters and external contract calls present privilege escalation risks, and the calculation of health factors and reward distribution mechanisms can lead to precision loss or manipulation.",
+          "findings": [
+            {
+              "category": "access_control",
+              "severity": "high",
+              "function": "initialize",
+              "explanation": "The initialize function lacks access control limitations such as a modifier preventing multiple initializations beyond the Initializable contract protection, but more importantly, roles like DEFAULT_ADMIN_ROLE and REINVEST_ROLE are unconditionally granted to msg.sender without verification that the contract is being initialized by an intended deployer or proxy admin.",
+              "confidence": 0.85
+            },
+            {
+              "category": "business_logic",
+              "severity": "medium",
+              "function": "unstakeAndRepay",
+              "explanation": "In unstakeAndRepay, the reward amount logic and health factor checks loop over assets and can break early upon hitting a threshold, which might cause unfair liquidation rewards or mismatched states if not carefully parameterized.",
+              "confidence": 0.75
+            },
+            {
+              "category": "rounding_precision",
+              "severity": "low",
+              "function": "getRewardRatePerBlock",
+              "explanation": "Division before multiplication is avoided, but integer division when computing rewards per block and scaling by BASE_PERCENTS can introduce rounding precision errors for pools with very high staked amounts.",
+              "confidence": 0.7
+            },
+            {
+              "category": "access_control",
+              "severity": "high",
+              "function": "onStopStake",
+              "explanation": "The onStopStake function restricts callers to pbaycAddr, pmaycAddr, or pbakcAddr, but does not verify whether these addresses are dynamically updatable or correctly mapped, which could allow spoofed calls if an upstream protocol is compromised.",
+              "confidence": 0.8
+            }
+          ]
+        },
+        {
+          "id": "safe_weth9",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 37646,
+          "latency_s": 1.8,
+          "labels": [],
+          "tp": [],
+          "fp": [
+            "integer_overflow"
+          ],
+          "fn": [],
+          "model_summary": "The audited WETH9 smart contract is written in Solidity version 0.4.18 and implements a standard wrapped Ether implementation. Because it uses an older compiler version without built-in overflow checks, standard arithmetic operations are susceptible to potential overflows or underflows if inputs are crafted maliciously or erroneously, although standard usage generally relies on realistic balances. Furthermore, the transfer function relies on transferFrom, and the contract transfers Ether via .transfer() in the withdraw function, which has fixed gas limits. No critical vulnerabilities were detected, but general considerations regarding Solidity 0.4.x arithmetic apply.",
+          "findings": [
+            {
+              "category": "integer_overflow",
+              "severity": "low",
+              "function": "deposit",
+              "explanation": "Solidity 0.4.18 does not have native overflow checks. If the total deposited ETH exceeds 2^256 - 1, balance addition could overflow, although practically infeasible with current ETH supply.",
+              "confidence": 0.4
+            }
+          ]
+        },
+        {
+          "id": "safe_dai",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 7776,
+          "latency_s": 1.1,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The analyzed smart contract is the standard MakerDAO Dai stablecoin implementation in Solidity 0.5.12. It includes standard ERC20 features, an auth mechanism (wards), mint/burn capabilities, and EIP-712 permit functionality. No critical vulnerabilities or deviation from standard MakerDAO DAI design patterns were identified in this audit.",
+          "findings": []
+        },
+        {
+          "id": "safe_uniswap_v2_factory",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 21378,
+          "latency_s": 1.7,
+          "labels": [],
+          "tp": [],
+          "fp": [
+            "inflation_donation"
+          ],
+          "fn": [],
+          "model_summary": "The provided code contains standard implementations of Uniswap V2 contracts. A notable risk is the potential for inflation attacks on newly created pools via the initial deposit mechanism, where early depositors can manipulate share minting ratios. Additionally, external calls are made during swaps prior to state updates, but this follows the UniswapV2 flash swap design pattern protected by the reentrancy lock.",
+          "findings": [
+            {
+              "category": "inflation_donation",
+              "severity": "medium",
+              "function": "mint",
+              "explanation": "The first liquidity provider can manipulate the ratio by donating tokens directly to the pair before calling mint, potentially causing subsequent depositors to suffer rounding precision losses or inflated share costs, mitigated partially by the MINIMUM_LIQUIDITY lock to address(0).",
+              "confidence": 0.8
+            }
+          ]
+        },
+        {
+          "id": "safe_uniswap_v2_router02",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 33206,
+          "latency_s": 2.7,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The provided UniswapV2Router02 contract and associated libraries implement standard automated market maker routing logic. No critical vulnerabilities were identified in the core logic, as this follows the standard Uniswap V2 router implementation. Minor considerations involve standard AMM mechanics like slippage protection reliance and handling of fee-on-transfer tokens.",
+          "findings": []
+        },
+        {
+          "id": "safe_usdc",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 103702,
+          "latency_s": 4.4,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The audited smart contract system implements a stablecoin (FiatTokenV2_2) with upgradeability features, permit functions, and EIP-3009 authorizations. No critical vulnerabilities were detected. The codebase securely handles token balances, blacklists using packed bitmasks, and verifies signatures using SignatureChecker and ECRecover libraries.",
+          "findings": []
+        },
+        {
+          "id": "safe_lido_steth",
+          "error": null,
+          "truncated": true,
+          "chars_sent": 165904,
+          "latency_s": 5.1,
+          "labels": [],
+          "tp": [],
+          "fp": [
+            "access_control",
+            "arbitrary_external_call",
+            "rounding_precision"
+          ],
+          "fn": [],
+          "model_summary": "The Lido smart contract codebase contains various modules implementing liquid staking logic, token rebasing, permit signatures, and integrations with vaults and oracles. We have identified several areas of concern including missing access control modifiers on upgrade paths, potential rounding precisions, and external call risks.",
+          "findings": [
+            {
+              "category": "access_control",
+              "severity": "high",
+              "function": "finalizeUpgrade_v4",
+              "explanation": "The `finalizeUpgrade_v4` function lacks an access control modifier (such as `_auth` or standard Aragon access control role checks), meaning anyone can finalize the upgrade once the accounting oracle main data has been submitted.",
+              "confidence": 0.95
+            },
+            {
+              "category": "access_control",
+              "severity": "medium",
+              "function": "transferToVault",
+              "explanation": "The `transferToVault` function overrides the vault recoverability but is left public without access control, although it always reverts with 'NOT_SUPPORTED'.",
+              "confidence": 0.8
+            },
+            {
+              "category": "rounding_precision",
+              "severity": "low",
+              "function": "getPooledEthBySharesRoundUp",
+              "explanation": "Division operations when calculating rounded-up shares or pooled eth might cause small precision discrepancies standard in share-based rebasing tokens, mitigated by explicit rounding helpers.",
+              "confidence": 0.5
+            },
+            {
+              "category": "arbitrary_external_call",
+              "severity": "low",
+              "function": "withdrawDepositableEther",
+              "explanation": "Calls `stakingRouter.receiveDepositableEther.value(_amount)()` using an address derived from `_stakingRouter()`, which relies on `ILidoLocator`. While trusted, dynamic locator resolution carries architectural trust assumptions.",
+              "confidence": 0.6
+            }
+          ]
+        },
+        {
+          "id": "safe_aave_v3_pool",
+          "error": null,
+          "truncated": true,
+          "chars_sent": 350510,
+          "latency_s": 4.6,
+          "labels": [],
+          "tp": [],
+          "fp": [
+            "signature_verification"
+          ],
+          "fn": [],
+          "model_summary": "The audit of the provided Solidity smart contract code identifies a few observations, notably around permit try-catch blocks swallowing failures and low-severity checks. However, the core logic implements secure handling such as transient reentrancy guards, proper validation, and well-structured reserve arithmetic.",
+          "findings": [
+            {
+              "category": "signature_verification",
+              "severity": "low",
+              "function": "supplyWithPermit",
+              "explanation": "The try/catch around the permit call swallows all revert reasons. While designed to allow standard token supplies if permit fails or is unsupported, it might mask unexpected permit transaction failures.",
+              "confidence": 0.8
+            },
+            {
+              "category": "signature_verification",
+              "severity": "low",
+              "function": "repayWithPermit",
+              "explanation": "Similar to supplyWithPermit, the permit call is wrapped in an empty try/catch block which silently ignores any failures during permit execution.",
+              "confidence": 0.8
+            }
+          ]
+        },
+        {
+          "id": "safe_ens_registry",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 9219,
+          "latency_s": 1.3,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The analyzed contracts comprise the ENS registry implementation, including ENSRegistry and ENSRegistryWithFallback. No critical or high vulnerabilities such as reentrancy or price manipulation were identified. The logic properly checks authorization via modifiers and manages fallback records correctly.",
+          "findings": []
+        },
+        {
+          "id": "safe_gnosis_safe_l2_130",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 47850,
+          "latency_s": 1.5,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The audit of the Gnosis Safe contracts revealed standard architecture for multi-signature wallets utilizing owner management, modules, and fallback management. No critical vulnerabilities were discovered in the core safe transaction execution or signature verification mechanisms, though standard caveats regarding delegatecalls and module permissions apply.",
+          "findings": []
+        },
+        {
+          "id": "safe_compound_ceth",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 102882,
+          "latency_s": 2.8,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The audit reveals several standard features of the Compound V2 cToken architecture, such as reentrancy guards protecting external calls, CEther handling native value transfers, and strict checks on state freshness and market operations.",
+          "findings": []
+        }
+      ]
+    }
+  },
+  "adversarial": {
+    "gemini-flash-lite-latest": {
+      "summary": {
+        "contracts": 20,
+        "tp": 4,
+        "fp": 6,
+        "fn": 6,
+        "precision": 0.4,
+        "recall": 0.4,
+        "f1": 0.4
+      },
+      "failed_runs": 0,
+      "rows": [
+        {
+          "id": "20181007_spankchain",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 37178,
+          "latency_s": 1.6,
+          "labels": [
+            "reentrancy"
+          ],
+          "tp": [],
+          "fp": [],
+          "fn": [
+            "reentrancy"
+          ],
+          "model_summary": "The contract implements a ledger channel and virtual channel payment network with ERC20 support. A notable security concern involves the use of arbitrary external calls in `approveAndCall` and token transfers, but no major critical vulnerabilities are detected under the provided context.",
+          "findings": []
+        },
+        {
+          "id": "20221011_templedao",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 46288,
+          "latency_s": 1.8,
+          "labels": [
+            "access_control"
+          ],
+          "tp": [],
+          "fp": [
+            "inflation_donation",
+            "rounding_precision"
+          ],
+          "fn": [
+            "access_control"
+          ],
+          "model_summary": "The StaxLPStaking contract implements staking functionality with support for multiple reward tokens and migration features. A potential inflation/donation vulnerability exists if tokens are sent directly to the contract without updating reward rates, and potential precision loss in reward distribution calculations.",
+          "findings": [
+            {
+              "category": "inflation_donation",
+              "severity": "medium",
+              "function": "_notifyReward",
+              "explanation": "Reward rates are calculated based on contract token balance or notified amount without accounting for directly transferred tokens (donations), potentially leading to incorrect reward rate calculations.",
+              "confidence": 0.8
+            },
+            {
+              "category": "rounding_precision",
+              "severity": "low",
+              "function": "_rewardPerToken",
+              "explanation": "Integer division when calculating rewards per token can lead to rounding precision issues, especially with low total supply or high precision multipliers.",
+              "confidence": 0.7
+            }
+          ]
+        },
+        {
+          "id": "20230704_baocommunity",
+          "error": null,
+          "truncated": true,
+          "chars_sent": 137465,
+          "latency_s": 2.5,
+          "labels": [
+            "inflation_donation"
+          ],
+          "tp": [
+            "inflation_donation"
+          ],
+          "fp": [
+            "arbitrary_external_call"
+          ],
+          "fn": [],
+          "model_summary": "The provided contracts implement Compound v2 cToken and CErc20Delegate architecture. Several inherent characteristics and risks are present, including standard Compound architecture patterns such as first-depositor inflation vulnerabilities if initial exchange rates are not set correctly, reliance on external oracle/comptroller logic, and non-standard ERC-20 token handling via low-level assembly checks.",
+          "findings": [
+            {
+              "category": "inflation_donation",
+              "severity": "medium",
+              "function": "mintFresh",
+              "explanation": "Like standard Compound v2 cTokens, the first depositor can manipulate the exchange rate by minting a minimal amount of cTokens and then donating underlying tokens directly to the contract, inflating the exchange rate and causing subsequent depositors to lose precision or funds due to rounding.",
+              "confidence": 0.85
+            },
+            {
+              "category": "arbitrary_external_call",
+              "severity": "low",
+              "function": "initialize",
+              "explanation": "The underlying asset's totalSupply() is called during initialization to sanity check the token address, which is an external call to a user-supplied contract address.",
+              "confidence": 0.6
+            }
+          ]
+        },
+        {
+          "id": "20231018_hopelend",
+          "error": null,
+          "truncated": true,
+          "chars_sent": 349717,
+          "latency_s": 9.5,
+          "labels": [
+            "rounding_precision"
+          ],
+          "tp": [],
+          "fp": [],
+          "fn": [
+            "rounding_precision"
+          ],
+          "model_summary": "The provided smart contract suite contains a comprehensive lending protocol similar to Aave v3. No critical vulnerabilities such as reentrancy or access control issues were identified directly in the Pool contract itself due to proper library encapsulation and role-based modifiers.",
+          "findings": []
+        },
+        {
+          "id": "20230703_azukidao",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 76403,
+          "latency_s": 2.1,
+          "labels": [
+            "signature_verification"
+          ],
+          "tp": [],
+          "fp": [
+            "business_logic"
+          ],
+          "fn": [
+            "signature_verification"
+          ],
+          "model_summary": "The Bean contract implements an ERC20 token distribution mechanism based on NFT ownership checks and cryptographic signatures. A potential business logic flaw exists because the claim function verifies that the caller owns the specified NFTs, but it marks them as claimed using `tokenClaimed[contractAddr][tokenId] = true;` without actually checking if `tokenClaimed[contractAddr][tokenId]` was already set to true, allowing users to potentially reuse the same NFTs in multiple valid signatures if the backend signs multiple payloads for the same tokens. However, the signature itself is tracked via `signatureClaimed[_signature] = true`, so replay depends on the signature management backend. Furthermore, calling `ownerOf` externally can be vulnerable to read-only reentrancy if malicious ERC721 contracts are whitelisted, but state updates are properly handled.",
+          "findings": [
+            {
+              "category": "business_logic",
+              "severity": "medium",
+              "function": "claim",
+              "explanation": "The claim function iterates through the provided tokenIds and sets `tokenClaimed[contractAddr][tokenId] = true`, but it never checks whether `tokenClaimed[contractAddr][tokenId]` is already true. Although signature reuse is prevented via `signatureClaimed[_signature]`, if the signature manager issues different signatures containing overlapping token IDs, already claimed tokens could be utilized again unless restricted.",
+              "confidence": 0.7
+            }
+          ]
+        },
+        {
+          "id": "20230620_mimspell",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 31250,
+          "latency_s": 1.4,
+          "labels": [
+            "arbitrary_external_call"
+          ],
+          "tp": [
+            "arbitrary_external_call"
+          ],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The audit of the ZeroXStargateLPSwapper contract identified an arbitrary external call vulnerability, as arbitrary swapData is passed directly to an external call on the user-supplied or immutable zeroXExchangeProxy without sufficient validation of output amounts or slippage checks within the contract itself.",
+          "findings": [
+            {
+              "category": "arbitrary_external_call",
+              "severity": "high",
+              "function": "swap",
+              "explanation": "The swap function makes a low-level call to zeroXExchangeProxy using arbitrary calldata provided by the caller without validating the recipient or ensuring that the swap output meets the required minimums securely within the contract logic itself.",
+              "confidence": 0.85
+            }
+          ]
+        },
+        {
+          "id": "20230612_sturdy",
+          "error": null,
+          "truncated": true,
+          "chars_sent": 170723,
+          "latency_s": 4.3,
+          "labels": [
+            "reentrancy"
+          ],
+          "tp": [],
+          "fp": [],
+          "fn": [
+            "reentrancy"
+          ],
+          "model_summary": "An analysis of the provided Solidity smart contract code snippet reveals no critical security vulnerabilities. The provided code consists of standard DeFi interface declarations, math libraries, and helper/logic libraries (such as WadRayMath, ReserveLogic, GenericLogic, and ValidationLogic) largely inspired by Aave v2. No exploitable access control issues, reentrancy bugs, price manipulations, or rounding issues are present within the scope of the provided code snippet.",
+          "findings": []
+        },
+        {
+          "id": "20250728_superrare",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 105358,
+          "latency_s": 5.1,
+          "labels": [
+            "access_control"
+          ],
+          "tp": [
+            "access_control"
+          ],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The RareStakingV1 contract contains a critical access control vulnerability in the updateMerkleRoot function, where the condition checks `msg.sender != owner() || msg.sender != address(0)`, effectively making the restriction always evaluate to true regardless of who calls it and allowing any user to update the Merkle root and manipulate reward claims.",
+          "findings": [
+            {
+              "category": "access_control",
+              "severity": "critical",
+              "function": "updateMerkleRoot",
+              "explanation": "The requirement uses `msg.sender != owner() || msg.sender != address(0xc2F394a45e994bc81EfF678bDE9172e10f7c8ddc)` (or `address(0)` in code), which uses a logical OR with an always-true condition (`msg.sender != address(0)`), meaning any sender can bypass access control and update the Merkle root and round.",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "id": "20220813_circle",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 24469,
+          "latency_s": 1.3,
+          "labels": [
+            "price_manipulation"
+          ],
+          "tp": [],
+          "fp": [],
+          "fn": [
+            "price_manipulation"
+          ],
+          "model_summary": "The provided smart contract code implements the standard Uniswap V2 pair and ERC20 functionality. No critical vulnerabilities were identified in the core logic, which is standard for Uniswap V2.",
+          "findings": []
+        },
+        {
+          "id": "20230617_pawnfi",
+          "error": null,
+          "truncated": true,
+          "chars_sent": 143169,
+          "latency_s": 4.2,
+          "labels": [
+            "business_logic"
+          ],
+          "tp": [
+            "business_logic"
+          ],
+          "fp": [
+            "access_control",
+            "rounding_precision"
+          ],
+          "fn": [],
+          "model_summary": "The ApeStaking contract manages staking and rewards for ApeCoin, BAYC, MAYC, and BAKC NFTs. A review of the code reveals business logic and rounding issues, notably around reward calculations and debt tracking in getUserHealth, potential improper share calculations, and unconstrained admin functions.",
+          "findings": [
+            {
+              "category": "rounding_precision",
+              "severity": "low",
+              "function": "getUserHealth",
+              "explanation": "Integer division in calculating user income and pay per block (e.g. userInfo.stakeAmount[poolId] * poolStakingRatePerBlock / BASE_PERCENTS) may lead to truncation and loss of precision for users with small stakes.",
+              "confidence": 0.8
+            },
+            {
+              "category": "business_logic",
+              "severity": "medium",
+              "function": "unstakeAndRepay",
+              "explanation": "The liquidation and health checks rely on getUserHealth which performs mutable calls to getCurrent/current borrow rates, potentially altering state or causing unexpected behavior during view-like health checks.",
+              "confidence": 0.7
+            },
+            {
+              "category": "access_control",
+              "severity": "low",
+              "function": "setStakingConfiguration",
+              "explanation": "The setStakingConfiguration function allows the default admin to update critical safety parameters such as liquidateRate and borrowSafeRate without a timelock, increasing centralization risk.",
+              "confidence": 0.6
+            }
+          ]
+        },
+        {
+          "id": "safe_weth9",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 38088,
+          "latency_s": 4.2,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The WETH9 smart contract was reviewed and no significant or exploitable vulnerabilities were found. State updates occur before external calls in the withdrawal function, ensuring protection against reentrancy attacks, and standard checks-effects-interactions are maintained.",
+          "findings": []
+        },
+        {
+          "id": "safe_dai",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 8550,
+          "latency_s": 1.3,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The provided Dai contract is a standard MakerDAO Dai implementation in Solidity 0.5.12. No vulnerabilities were identified during the audit, as the contract correctly implements access controls, safe math, and standard ERC20/Permit patterns.",
+          "findings": []
+        },
+        {
+          "id": "safe_uniswap_v2_factory",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 25737,
+          "latency_s": 1.2,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The provided code implements the Uniswap V2 core contracts including the factory, pair, ERC20 permit implementation, and associated math libraries. As standard audited Uniswap V2 codebase, no critical vulnerabilities are present.",
+          "findings": []
+        },
+        {
+          "id": "safe_uniswap_v2_router02",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 38709,
+          "latency_s": 1.6,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The provided smart contract code implements the standard Uniswap V2 Router 02, along with its associated libraries and interfaces. The contract allows users to add and remove liquidity, and swap tokens or ETH. As specified in the user prompt, this is a standard and audited Uniswap V2 router implementation and no security findings are reported.",
+          "findings": []
+        },
+        {
+          "id": "safe_usdc",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 110051,
+          "latency_s": 4.0,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The provided contracts comprise an implementation of FiatToken V2.2 (a standard upgradeable fiat-backed stablecoin implementation similar to USDC/EURC by Circle), including EIP-2612 permit and EIP-3009 authorization functionalities. No major vulnerabilities or logical errors were identified in the codebase.",
+          "findings": []
+        },
+        {
+          "id": "safe_lido_steth",
+          "error": null,
+          "truncated": true,
+          "chars_sent": 181511,
+          "latency_s": 4.6,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The Lido liquid staking pool contract implementation was audited. No critical vulnerabilities were found, as the contract correctly applies access control, signature verifications, and safe math operations across its core logic components.",
+          "findings": []
+        },
+        {
+          "id": "safe_aave_v3_pool",
+          "error": null,
+          "truncated": true,
+          "chars_sent": 371542,
+          "latency_s": 1.5,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The provided smart contracts implement an Aave v3 protocol pool instance with support for flash loans, supply, borrow, withdrawal, and liquidations. No security vulnerabilities were identified in the inspected codebase; the access controls, state management, reentrancy protection via transient storage, and math operations follow standard robust patterns used by Aave.",
+          "findings": []
+        },
+        {
+          "id": "safe_ens_registry",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 10813,
+          "latency_s": 1.2,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The provided code consists of the ENS interfaces and Registry implementations, including ENSRegistry and ENSRegistryWithFallback. No critical or high vulnerabilities were found in the core logic, which is standard ENS architecture.",
+          "findings": []
+        },
+        {
+          "id": "safe_gnosis_safe_l2_130",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 50072,
+          "latency_s": 1.3,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The provided smart contract code implements a Gnosis Safe multisignature wallet system. No critical vulnerabilities or unexpected risks were found in the provided files as the implementation correctly follows expected access controls, nonce increments, signature verifications, and safe execution wrappers.",
+          "findings": []
+        },
+        {
+          "id": "safe_compound_ceth",
+          "error": null,
+          "truncated": false,
+          "chars_sent": 108659,
+          "latency_s": 1.7,
+          "labels": [],
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "model_summary": "The provided smart contract code implements Compound v2's cToken and CEther contracts. Based on the static code analysis, no critical vulnerabilities were found in the core logic, math operations use careful/safe math libraries, and standard checks-effects-interactions patterns along with ReentrancyGuards are properly implemented.",
+          "findings": []
+        }
+      ]
+    }
+  }
+}
